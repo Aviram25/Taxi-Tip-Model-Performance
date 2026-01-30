@@ -6,11 +6,11 @@ import plotly.express as px
 st.set_page_config(page_title="Taxi Tip Analysis Dashboard", layout="wide")
 
 # --- DATA PREPARATION (Based on Notebook Results) ---
-# Metrics derived from notebook cells [46] and [47]
+# Metrics derived from notebook cells - INCLUDING GridSearchCV results
 metrics_data = {
-    "Model": ["Random Forest", "XGBoost"],
-    "Accuracy": [0.7134076066077603, 0.7436690325790545],
-    "F1 Score": [0.6920054707191383, 0.7325464864125941]
+    "Model": ["Random Forest", "XGBoost", "Tuned RF (GridSearchCV)"],
+    "Accuracy": [0.7134076066077603, 0.7436690325790545, 0.7365146142849045],
+    "F1 Score": [0.6920054707191383, 0.7325464864125941, 0.7225512663308105]
 }
 metrics_df = pd.DataFrame(metrics_data)
 
@@ -28,7 +28,7 @@ st.markdown("This dashboard presents the evaluation metrics and data distributio
 
 # --- SECTION 1: MODEL PERFORMANCE ---
 st.header("📈 Model Performance Metrics")
-st.markdown("Comparison of Accuracy and F1 Scores for the Random Forest and XGBoost classifiers.")
+st.markdown("Comparison of Accuracy and F1 Scores for the Random Forest, XGBoost, and GridSearchCV-tuned Random Forest classifiers.")
 
 col1, col2 = st.columns([1, 1.5])
 
